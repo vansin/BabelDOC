@@ -211,7 +211,12 @@ class OpenAITranslator(BaseTranslator):
         send_temperature=True,
     ):
         super().__init__(lang_in, lang_out, ignore_cache)
-        self.options = {"temperature": 0}  # 随机采样可能会打断公式标记
+        self.options = {
+            "temperature": 0, # 随机采样可能会打断公式标记
+            "extra_body": {
+                "thinking_mode": False
+            }
+        }
         self.client = openai.OpenAI(
             base_url=base_url,
             api_key=api_key,
